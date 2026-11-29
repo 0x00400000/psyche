@@ -2,4 +2,4 @@
 #     psyche      #
 ###################
 
-- Currently working on wayland only
+- Currently working on GNOME wayland only
