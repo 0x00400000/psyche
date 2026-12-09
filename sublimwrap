@@ -7,7 +7,7 @@ copies=${2:-2}
 sublim=$(dirname "$(readlink -f "$0")")/driver.py
 colors=(lawngreen cyan magenta yellow white orange red deepskyblue)
 
-mapfile -t fonts < <(fc-list :fontformat=TrueType family | cut -d, -f1 | sort -u)
+mapfile -t fonts < <(fc-list :fontformat=TrueType:lang=ru family | cut -d, -f1 | sort -u)
 
 shopt -s nullglob
 files=("$dir"/*.txt)
