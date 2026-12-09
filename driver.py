@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
+# 
+# Qt port that works on Wayland via XWayland (tested on Fedora + GNOME) without using libxosd etc.
+# Should work on XServer aswell
+#
 import argparse
 import os
 import random
 import signal
 import sys
 
-if sys.platform.startswith("linux"):
-    os.environ["QT_QPA_PLATFORM"] = "xcb"
+os.environ["QT_QPA_PLATFORM"] = "xcb"
 
 from PySide6.QtCore import QPoint, Qt, QTimer
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QPainter
@@ -57,16 +60,17 @@ def delay_ms(low, high):
     return max(1, round(random.randint(low, high) / 1000))
 
 
+#values in microseconds
 def main():
     ap = argparse.ArgumentParser(description="sublimes")
     ap.add_argument("-c", "--color", "--colour", default="LawnGreen")
     ap.add_argument("-f", "--font", default="Monospace 24", help='"family size"')
     ap.add_argument("-F", "--file", help="def stdin")
 
-    ap.add_argument("-S", "--delayShowMax", type=int, default=50000)
-    ap.add_argument("-s", "--delayShowMin", type=int, default=20000)
-    ap.add_argument("-D", "--delayWordMax", type=int, default=500000)
-    ap.add_argument("-d", "--delayWordMin", type=int, default=100000)
+    ap.add_argument("-S", "--delayShowMax", type=int, default=100000)
+    ap.add_argument("-s", "--delayShowMin", type=int, default=10000)
+    ap.add_argument("-D", "--delayWordMax", type=int, default=50000)
+    ap.add_argument("-d", "--delayWordMin", type=int, default=10000)
 
     ap.add_argument("-m", "--delayPhraseMin", type=int)
     ap.add_argument("-M", "--delayPhraseMax", type=int)

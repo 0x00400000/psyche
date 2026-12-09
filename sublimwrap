@@ -7,6 +7,8 @@ copies=${2:-2}
 sublim=$(dirname "$(readlink -f "$0")")/driver.py
 colors=(lawngreen cyan magenta yellow white orange red deepskyblue)
 
+mapfile -t fonts < <(fc-list :fontformat=TrueType family | cut -d, -f1 | sort -u)
+
 shopt -s nullglob
 files=("$dir"/*.txt)
 (( ${#files[@]} )) || { echo "no .txt in $dir" >&2; exit 1; }
@@ -19,9 +21,9 @@ stream() {
     sleep $((RANDOM % 7))          
     nice -n 19 python3 "$sublim" -F "$1" \
       -c "${colors[RANDOM % ${#colors[@]}]}" \
-      -f "Monospace $((RANDOM % 49 + 24))" \
+      -f "${fonts[RANDOM % ${#fonts[@]}]} $((RANDOM % 49 + 24))" \
       -s 6000 -S 17000 -d 1000 -D 3000 \
-      -m $((RANDOM % 4)) -M $((RANDOM % 7 + 4)) || break
+      -m $((RANDOM % 4 * 1000000)) -M $(((RANDOM % 7 + 4) * 1000000)) || break
   done
 }
 
